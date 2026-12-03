@@ -1,5 +1,5 @@
 """Elegir la chapa y separar piezas sin armar grupos a mano
-(A31, `docs/plan/A31-sin-pestana-de-grupos/`).
+(A31, `docs/historico/A31-sin-pestana-de-grupos/`).
 
 El grupo de corte sigue en la base; acá se arma y se desarma solo. Cada pedido
 guarda una única vez, así no queda una parte de las piezas movida y otra no.

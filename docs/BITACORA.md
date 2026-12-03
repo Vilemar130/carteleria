@@ -63,7 +63,7 @@ Qué queda abierto y cuál es el próximo paso.
 **Quién:** Enzo · **Carril:** A · **Sprint:** —
 
 ### Qué se hizo
-El cliente pidió sacar el paso de Grupos. La chapa se elige en Anidado; si parte va en otro material, «Separar piezas» arma un segundo recuadro y «Volver a juntar» lo deshace. La tarjeta del inicio pasó a dos pasos. Recorrido en el navegador sobre una copia de la base. En la rama `feat/sin-pestana-de-grupos`.
+El cliente pidió sacar el paso de Grupos. La chapa se elige en Anidado; si parte va en otro material, «Separar piezas» arma un segundo recuadro y «Volver a juntar» lo deshace. La tarjeta del inicio pasó a dos pasos. Recorrido en el navegador sobre una copia de la base. En `main` (PR #44, CI en verde). Instalador rearmado; el anterior quedó como `Instalador-Carteleria-anterior-26-11.zip`.
 
 ### Qué se decidió
 El grupo de corte sigue en la base y lo arma el servidor: sin migración. Se fue el «Deshacer» de Grupos.
@@ -72,7 +72,7 @@ El grupo de corte sigue en la base y lo arma el servidor: sin migración. Se fue
 Sin cambios.
 
 ### Pendiente
-Fusionar a `main` y rearmar el instalador para las 4 computadoras.
+Probar el instalador en una computadora y pasarlo a las otras tres.
 
 ---
 

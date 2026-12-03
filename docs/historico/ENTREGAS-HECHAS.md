@@ -10,6 +10,12 @@
 
 
 **Ya está en `main`:**
+- **Sale la pestaña Grupos (A31, PR #44), desde el 2026-12-03.**
+  - **Para qué:** el cliente quiso eliminar el paso de armar grupos; casi siempre es una sola chapa.
+  - **Lo que se nota:** el recorrido es Piezas → Anidado → Chapas. La chapa se elige en Anidado; con «Separar piezas» parte va en otro material y «Volver a juntar» lo deshace. La tarjeta del inicio tiene dos pasos. Se fue el «Deshacer» de Grupos.
+  - **Sin migración:** el grupo de corte sigue en la base y lo arma el servidor.
+
+  Ver [`A31-sin-pestana-de-grupos/`](A31-sin-pestana-de-grupos/diseno.md).
 - **Deshacer «Mover a grupo» en Grupos (PR #43), desde el 2026-11-26.**
   - **Para qué:** al armar los grupos no había forma de sacar una pieza que se había mandado a un grupo.
   - **Lo que se nota:** después de un «Mover» aparece «↶ Deshacer: mover N piezas a «grupo»», que devuelve el último movimiento a «sin asignar» y se puede apretar varias veces. Cada grupo dice cuántas piezas tiene. La lista de movimientos vive mientras se está en la pestaña: si se recarga, se pierde.

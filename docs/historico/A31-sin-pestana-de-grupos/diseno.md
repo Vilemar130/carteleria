@@ -1,6 +1,6 @@
 # A31 — Sacar la pestaña Grupos
 
-**Estado:** aprobado e implementado el 2026-12-03 en `feat/sin-pestana-de-grupos`; falta fusionar y rearmar el instalador. El diseño al costado se ve solo al separar piezas.
+**Estado:** en `main` desde el 2026-12-03 (PR #44, CI en verde); instalador rearmado el mismo día, sin llevar a las computadoras. El diseño al costado se ve solo al separar piezas.
 
 ## 1. Qué se quiere y por qué
 

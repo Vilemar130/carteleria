@@ -97,27 +97,28 @@ Si vuelve a hacer falta, el código está en el historial de git y el diseño en
 
 ## En qué estamos
 
-*Actualizado el 2026-11-22. El detalle vive en el [`PLAN-MAESTRO.md §0`](docs/plan/PLAN-MAESTRO.md) y el mapa en [`MAPA-DEL-PROYECTO.md`](docs/MAPA-DEL-PROYECTO.md).*
+*Actualizado el 2026-12-03. El detalle vive en el [`PLAN-MAESTRO.md §0`](docs/plan/PLAN-MAESTRO.md) y el mapa en [`MAPA-DEL-PROYECTO.md`](docs/MAPA-DEL-PROYECTO.md).*
 
 ### Qué hay hoy
 
 | Área | Qué funciona |
 |---|---|
 | **Leer el dibujo** | Se ve una imagen de cómo se leyó el DXF antes de cargarlo, se corrige con clics, y las piezas que no entran en una chapa se seccionan. Las correcciones se recuerdan por el contenido del archivo. |
-| **Elegir la chapa** | Se elige en Anidado, **una** del catálogo o un retazo. Si parte va en otro material, se separan esas piezas; no hay pestaña de Grupos (A31, en la rama `feat/sin-pestana-de-grupos`, todavía sin fusionar ni instalar). |
+| **Elegir la chapa** | Se elige en Anidado, **una** del catálogo o un retazo. Si parte va en otro material, se separan esas piezas; no hay pestaña de Grupos (A31). |
 | **Anidado y chapas** | La pantalla de Anidado muestra solo parámetros de corte: kerf, margen y separación, y en «Opciones avanzadas» aprovechar huecos, girar a cualquier ángulo y dónde queda el sobrante (A29). Varios anidados a la vez, piezas chicas en los huecos de las grandes, giro libre, el material usado en ancho × alto, todas las chapas juntas con piezas movibles entre ellas. El sobrante de una chapa se guarda como **retazo**, que dice de dónde salió y si está disponible, en uso o usado. |
 | **Salida para el taller** | Un PDF del diseño anidado (la hoja del diseño completo más las chapas) y un DXF por chapa para la máquina. **Es el producto final.** |
 | **Materiales y precios** | Pantalla de Materiales alimentada por la planilla de la empresa: 44 materiales, 59 medidas y 288 artículos cargados. Un material o una chapa que no está en la planilla se carga a mano desde la misma pantalla («+ Nuevo material», «+ Medida», «+ Espesor»), con editar, quitar y borrar para lo cargado a mano (A30). |
 | **Inicio** | Una barra fija arriba y una página con las tarjetas de los trabajos, cada una con la miniatura pintada por chapa y en qué paso quedó («Listo para cortar» cuando está todo anidado). |
 | **Instalación** | Un instalador para Windows, con Python portátil, que se corre en cada computadora y se vuelve a correr para actualizar sin perder los datos. |
 
-Una sola regla del servidor decide qué anidado cuenta: la tarjeta del inicio, el PDF y Chapas dicen lo mismo. Si se cambia la chapa de un grupo ya anidado, ninguno lo da por terminado.
+Una sola regla del servidor decide qué anidado cuenta: la tarjeta del inicio, el PDF y Chapas dicen lo mismo. Si se cambia la chapa de algo ya anidado, ninguno lo da por terminado.
 
 ### Lo que sigue
 
 | Qué | Para qué | Quién |
 |---|---|---|
 | **Kerf, margen y separación de 15 materiales** (ACM, PVC, Metalex, Polyfan, entre otros) | Sin esos valores no se puede anidar con esas chapas. Se cargan en Materiales, en «Corte» de cada material | La cartelería, con el dato del taller |
+| **Instalar la versión del 2026-12-03 en las 4 computadoras** (sin pestaña Grupos) | El instalador está rearmado y no se probó instalándolo: probarlo primero en una | Enzo |
 | **Comprobar que lo cargado a mano sobrevive a subir una planilla nueva** | Se razonó por el código (A30), no se probó | Enzo, en la próxima planilla |
 | **Medir la segunda tanda de A17** (unos 75 minutos con la máquina libre) | Decidir cómo repartir el tiempo del anidado | Enzo, solo cuando la pida |
 
@@ -127,7 +128,7 @@ Una sola regla del servidor decide qué anidado cuenta: la tarjeta del inicio, e
 
 **En espera por decisión de Enzo (2026-10-22):** colores de referencia por pieza y leer archivos `.cdr`.
 
-**Decidido no hacer (2026-11-09):** importar varios diseños a la vez en pantalla (el propósito es **un diseño por trabajo**; los grupos de chapas cubren los materiales distintos) y cambiar cómo decide el lector qué es pieza y qué es agujero (se midió y el valor hoy es bajo).
+**Decidido no hacer (2026-11-09):** importar varios diseños a la vez en pantalla (el propósito es **un diseño por trabajo**; separar piezas en otra chapa cubre los materiales distintos) y cambiar cómo decide el lector qué es pieza y qué es agujero (se midió y el valor hoy es bajo).
 
 **Lo ya hecho, entrega por entrega,** con fechas y migraciones aplicadas: [`docs/historico/ENTREGAS-HECHAS.md`](docs/historico/ENTREGAS-HECHAS.md).
 
@@ -237,7 +238,7 @@ cartelería/
 
 ```mermaid
 flowchart LR
-    H["HECHO<br/>Del dibujo al corte:<br/>lectura, grupos, anidado,<br/>chapas, DXF y PDF,<br/>materiales e instalador.<br/>A26: sin login ni presupuesto.<br/>A27: deshacer en el ajuste.<br/>A28: retazos por material.<br/>A29: Anidado sin lo del motor.<br/>A30: materiales a mano.<br/>Entregado e instalado<br/>en 4 computadoras"]
+    H["HECHO<br/>Del dibujo al corte:<br/>lectura, chapa, anidado,<br/>chapas, DXF y PDF,<br/>materiales e instalador.<br/>A26: sin login ni presupuesto.<br/>A27: deshacer en el ajuste.<br/>A28: retazos por material.<br/>A29: Anidado sin lo del motor.<br/>A30: materiales a mano.<br/>Entregado e instalado<br/>en 4 computadoras"]
     N["AHORA<br/>Soporte y lo que pida<br/>la cartelería"]
     H --> N
 

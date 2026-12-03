@@ -1,4 +1,4 @@
-"""Elegir la chapa y separar piezas sin armar grupos a mano (A31, `docs/plan/A31-sin-pestana-de-grupos/`)."""
+"""Elegir la chapa y separar piezas sin armar grupos a mano (A31, `docs/historico/A31-sin-pestana-de-grupos/`)."""
 from __future__ import annotations
 
 from decimal import Decimal

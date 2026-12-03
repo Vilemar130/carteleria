@@ -8,7 +8,7 @@
 
 **Tech Stack:** FastAPI + SQLAlchemy (pytest); React + TanStack Query (vitest).
 
-**Spec:** `docs/plan/A31-sin-pestana-de-grupos/diseno.md`
+**Spec:** `docs/historico/A31-sin-pestana-de-grupos/diseno.md`
 
 ## Global Constraints
 
