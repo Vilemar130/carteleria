@@ -31,6 +31,7 @@ from .manejadores import registrar_manejadores
 from .rutas_acceso import router as router_acceso
 from .rutas_ajuste import router as router_ajuste
 from .rutas_catalogo import router as router_catalogo
+from .rutas_chapas import router as router_chapas
 from .rutas_comparaciones import router as router_comparaciones
 from .rutas_disenio import router as router_disenio
 from .rutas_pdf_anidado import router as router_pdf_anidado
@@ -85,6 +86,7 @@ async def _ciclo_de_vida(app: FastAPI) -> AsyncIterator[None]:
 _ROUTERS = (
     router_catalogo,
     router_trabajos,
+    router_chapas,
     router_importacion,
     router_nesting,
     router_comparaciones,

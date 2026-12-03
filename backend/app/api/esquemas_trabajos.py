@@ -140,6 +140,12 @@ class LecturaDXFLeer(BaseModel):
 # --- Grupos de corte (`CART-211`) -----------------------------------------
 
 
+class ElegirChapa(BaseModel):
+    formato_id: int
+    #: Las que van aparte. Sin esto, todas las que se cortan y no tienen chapa (A31).
+    pieza_ids: list[int] | None = None
+
+
 class GrupoDeCorteCrear(BaseModel):
     nombre: str
     formato_id: int | None = None

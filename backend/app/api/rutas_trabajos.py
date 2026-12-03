@@ -21,6 +21,7 @@ from sqlalchemy.orm import Session
 
 from .. import config
 from ..mensajes import ErrorParaElUsuario
+from ..modelos.catalogo import Formato
 from ..modelos.trabajo import GrupoDeCorte, Pieza, Trabajo
 from ..services.ingesta.analisis import (
     AREA_MINIMA_GEMELA_MM2,
@@ -80,6 +81,11 @@ def _grupo_o_404(sesion: Session, grupo_id: int) -> GrupoDeCorte:
     if grupo is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Ese grupo ya no existe: volvé a cargar la pestaña.")
     return grupo
+
+
+def nombre_automatico(formato: Formato) -> str:
+    """El nombre de un grupo que arma la app sola (A31): el material de su chapa."""
+    return f"{formato.material.nombre} {formato.material.espesor or ''}".strip()[:120]
 
 
 # --- Trabajos --------------------------------------------------------------
@@ -700,7 +706,7 @@ def listar_grupos(trabajo_id: int, sesion: Session = Depends(obtener_sesion)) ->
     consulta = (
         select(GrupoDeCorte)
         .where(GrupoDeCorte.trabajo_id == trabajo_id)
-        .order_by(GrupoDeCorte.orden)
+        .order_by(GrupoDeCorte.orden, GrupoDeCorte.id)
     )
     return list(sesion.execute(consulta).scalars().all())
 
@@ -716,7 +722,11 @@ def actualizar_grupo(
     # en rutas_nesting.py).
     valores = datos.model_dump(exclude_unset=True, mode="json")
     if "formato_id" in valores and valores["formato_id"] is not None:
-        _formato_o_404(sesion, valores["formato_id"])
+        nuevo = _formato_o_404(sesion, valores["formato_id"])
+        # El nombre automático sigue a la chapa; uno puesto a mano se queda (A31).
+        anterior = sesion.get(Formato, grupo.formato_id) if grupo.formato_id is not None else None
+        if "nombre" not in valores and anterior is not None and grupo.nombre == nombre_automatico(anterior):
+            valores["nombre"] = nombre_automatico(nuevo)
     for campo, valor in valores.items():
         setattr(grupo, campo, valor)
     sesion.commit()
