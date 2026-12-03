@@ -1,11 +1,9 @@
 import { NavLink, Outlet, useParams } from "react-router-dom";
 import { useTrabajo } from "../../hooks/useTrabajos";
 import { usePiezas } from "../../hooks/usePiezas";
-import { useGrupos } from "../../hooks/useGrupos";
 
 const ETAPAS = [
   { path: "piezas", etiqueta: "Piezas" },
-  { path: "grupos", etiqueta: "Grupos" },
   { path: "anidado", etiqueta: "Anidado" },
   // Sin Costeo desde A26: el recorrido termina en Chapas, con el DXF y el PDF.
   { path: "chapas", etiqueta: "Chapas" },
@@ -16,11 +14,9 @@ export default function WorkspaceLayout() {
   const id = Number(trabajoId);
   const { data: trabajo } = useTrabajo(id);
   const { data: piezas } = usePiezas(id);
-  const { data: grupos } = useGrupos(id);
 
   const tieneDatos: Record<string, boolean> = {
     piezas: (piezas?.length ?? 0) > 0,
-    grupos: (grupos?.length ?? 0) > 0,
     // Anidado y Chapas: el punto queda vacío hasta que haya con qué
     // consultarlo (nunca en falso positivo).
     anidado: false,

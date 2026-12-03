@@ -165,14 +165,6 @@ export interface PiezaASeccionar {
   alto_mm: string;
 }
 
-export function crearGrupo(trabajoId: number, nombre: string): Promise<GrupoDeCorte> {
-  return apiPost<GrupoDeCorte>(`/trabajos/${trabajoId}/grupos`, { nombre });
-}
-
-export function asignarPiezaAGrupo(piezaId: number, grupoId: number | null): Promise<Pieza> {
-  return apiPatch<Pieza>(`/piezas/${piezaId}`, { grupo_id: grupoId });
-}
-
 export function asignarFormatoAGrupo(grupoId: number, formatoId: number): Promise<GrupoDeCorte> {
   return apiPatch<GrupoDeCorte>(`/grupos/${grupoId}`, { formato_id: formatoId });
 }

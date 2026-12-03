@@ -2,8 +2,6 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tansta
 import {
   actualizarParametrosGrupo,
   asignarFormatoAGrupo,
-  asignarPiezaAGrupo,
-  crearGrupo,
   elegirChapa,
   juntarGrupo,
   listarGrupos,
@@ -25,23 +23,6 @@ export function refrescar(queryClient: QueryClient, trabajoId: number, clave: "g
 
 export function useGrupos(trabajoId: number) {
   return useQuery({ queryKey: ["grupos", trabajoId], queryFn: () => listarGrupos(trabajoId) });
-}
-
-export function useCrearGrupo(trabajoId: number) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (nombre: string) => crearGrupo(trabajoId, nombre),
-    onSuccess: () => refrescar(queryClient, trabajoId, "grupos"),
-  });
-}
-
-export function useAsignarPiezaAGrupo(trabajoId: number) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: ({ piezaId, grupoId }: { piezaId: number; grupoId: number | null }) =>
-      asignarPiezaAGrupo(piezaId, grupoId),
-    onSuccess: () => refrescar(queryClient, trabajoId, "piezas"),
-  });
 }
 
 export function useAsignarFormatoAGrupo(trabajoId: number) {
