@@ -15,7 +15,7 @@ from typing import Literal
 from .modelos.trabajo import EstadoEjecucion
 
 EstadoPaso = Literal["hecho", "a_medias", "error", "pendiente"]
-Destino = Literal["piezas", "grupos", "anidado", "chapas"]
+Destino = Literal["piezas", "anidado", "chapas"]
 
 _EN_CURSO = {EstadoEjecucion.ENCOLADA.value, EstadoEjecucion.CORRIENDO.value}
 #: Con todo anidado: en Chapas están el DXF y el PDF (A26).
@@ -48,25 +48,19 @@ class TrabajoParaPasos:
 @dataclass(frozen=True)
 class Pasos:
     piezas: EstadoPaso
-    grupos: EstadoPaso
     anidado: EstadoPaso
     #: Lo que sigue: la del primer paso que no está hecho.
     frase: str
     destino: Destino
 
 
-def _grupos(trabajo: TrabajoParaPasos) -> EstadoPaso:
-    if trabajo.piezas_a_cortar == 0 or trabajo.sin_grupo == trabajo.piezas_a_cortar:
-        return "pendiente"
-    return "hecho" if trabajo.sin_grupo == 0 else "a_medias"
-
-
-def _frase_de_grupos(trabajo: TrabajoParaPasos, estado: EstadoPaso) -> str:
-    if estado == "pendiente":
-        return "Falta armar los grupos"
+def _frase_sin_chapa(trabajo: TrabajoParaPasos) -> str:
+    """Hay piezas que se cortan y no tienen chapa (A31: la chapa se elige en Anidado)."""
+    if trabajo.sin_grupo == trabajo.piezas_a_cortar:
+        return "Falta elegir la chapa"
     if trabajo.sin_grupo == 1:
-        return "Falta 1 pieza sin grupo"
-    return f"Faltan {trabajo.sin_grupo} piezas sin grupo"
+        return "1 pieza no tiene chapa"
+    return f"{trabajo.sin_grupo} piezas no tienen chapa"
 
 
 def _como_quedo(grupo: GrupoParaPasos) -> tuple[str, str]:
@@ -104,17 +98,19 @@ def _anidado(grupos: list[GrupoParaPasos]) -> tuple[EstadoPaso, str]:
 
 def pasos_del_trabajo(trabajo: TrabajoParaPasos) -> Pasos:
     piezas: EstadoPaso = "hecho" if trabajo.piezas_a_cortar > 0 else "pendiente"
-    grupos = _grupos(trabajo)
     anidado, frase_del_anidado = _anidado(trabajo.grupos)
+    # Con piezas sin chapa el anidado no está completo, aunque lo demás sí.
+    if trabajo.sin_grupo and anidado == "hecho":
+        anidado = "a_medias"
 
     frase: str
     destino: Destino
     if piezas != "hecho":
         frase, destino = "Falta cargar el dibujo", "piezas"
-    elif grupos != "hecho":
-        frase, destino = _frase_de_grupos(trabajo, grupos), "grupos"
+    elif trabajo.sin_grupo:
+        frase, destino = _frase_sin_chapa(trabajo), "anidado"
     elif anidado != "hecho":
         frase, destino = frase_del_anidado, "anidado"
     else:
         frase, destino = LISTO, "chapas"
-    return Pasos(piezas, grupos, anidado, frase, destino)
+    return Pasos(piezas, anidado, frase, destino)

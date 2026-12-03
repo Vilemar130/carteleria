@@ -4,14 +4,14 @@ import { API_BASE, apiDelete, apiGet } from "./client";
 // (`backend/app/api/rutas_inicio.py`). Los importes y las fechas viajan como texto.
 
 export type EstadoPaso = "hecho" | "a_medias" | "error" | "pendiente";
-export type Destino = "piezas" | "grupos" | "anidado" | "chapas";
+export type Destino = "piezas" | "anidado" | "chapas";
 
 export interface Tarjeta {
   id: number;
   nombre: string;
   /** Lo último que se hizo en el trabajo, en UTC. */
   tocado_en: string;
-  pasos: Record<"piezas" | "grupos" | "anidado", EstadoPaso>;
+  pasos: Record<"piezas" | "anidado", EstadoPaso>;
   frase: string;
   destino: Destino;
   chapas: string[];

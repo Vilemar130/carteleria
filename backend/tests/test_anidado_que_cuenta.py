@@ -370,7 +370,7 @@ def test_los_avisos_de_no_cobrar():
         "La chapa de este grupo cambió después de este anidado: anidá de nuevo antes de cortar."
     )
     assert aviso_de_no_cobrar(Motivo.SIN_MATERIAL) == (
-        "Este grupo no tiene chapa: elegila en la pestaña Grupos."
+        "Este grupo no tiene chapa: elegila en la pestaña Anidado."
     )
     assert aviso_de_no_cobrar(Motivo.SIN_ANIDADO) is None
     assert aviso_de_no_cobrar(None) is None

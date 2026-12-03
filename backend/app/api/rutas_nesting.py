@@ -151,7 +151,7 @@ def _datos_para_anidar(
     `ErrorPrevisto` (un `ValueError`) con un mensaje presentable si el grupo no está listo
     todavía — nunca inventa un formato o un parámetro que falte."""
     if grupo.formato_id is None:
-        raise ErrorPrevisto(f"El grupo «{grupo.nombre}» todavía no tiene chapa: elegila en la pestaña Grupos.")
+        raise ErrorPrevisto(f"El grupo «{grupo.nombre}» todavía no tiene chapa: elegila en la pestaña Anidado.")
     formato = sesion.get(Formato, grupo.formato_id)
 
     plancha = Plancha(ancho_mm=formato.ancho_mm, alto_mm=formato.alto_mm)

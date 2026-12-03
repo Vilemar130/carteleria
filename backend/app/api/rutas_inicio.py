@@ -141,7 +141,7 @@ def tarjeta_de(sesion: Session, trabajo: Trabajo, tocado_en: datetime) -> Tarjet
         id=trabajo.id,
         nombre=trabajo.nombre,
         tocado_en=tocado_en,
-        pasos=PasosLeer(piezas=pasos.piezas, grupos=pasos.grupos, anidado=pasos.anidado),
+        pasos=PasosLeer(piezas=pasos.piezas, anidado=pasos.anidado),
         frase=pasos.frase,
         destino=pasos.destino,
         chapas=chapas,

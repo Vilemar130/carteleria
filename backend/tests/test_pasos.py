@@ -15,22 +15,21 @@ def _trabajo(*, piezas=2, sin_grupo=0, grupos=()):
 
 
 def test_sin_piezas_falta_el_dibujo():
-    assert pasos_del_trabajo(_trabajo(piezas=0)) == Pasos(
-        "pendiente", "pendiente", "pendiente", "Falta cargar el dibujo", "piezas")
+    assert pasos_del_trabajo(_trabajo(piezas=0)) == Pasos("pendiente", "pendiente", "Falta cargar el dibujo", "piezas")
 
 
-def test_sin_grupos_faltan_los_grupos():
+def test_sin_grupos_falta_elegir_la_chapa():
     p = pasos_del_trabajo(_trabajo(sin_grupo=2))
-    assert (p.piezas, p.grupos, p.frase, p.destino) == ("hecho", "pendiente", "Falta armar los grupos", "grupos")
+    assert (p.piezas, p.anidado, p.frase, p.destino) == ("hecho", "pendiente", "Falta elegir la chapa", "anidado")
 
 
-def test_con_piezas_sin_grupo_las_cuenta():
+def test_con_piezas_sin_chapa_las_cuenta_aunque_lo_demas_este_anidado():
     p = pasos_del_trabajo(_trabajo(piezas=5, sin_grupo=3, grupos=[_grupo(terminado=True, ultimo="lista")]))
-    assert (p.grupos, p.anidado, p.frase) == ("a_medias", "hecho", "Faltan 3 piezas sin grupo")
+    assert (p.anidado, p.frase, p.destino) == ("a_medias", "3 piezas no tienen chapa", "anidado")
 
 
-def test_una_sola_pieza_sin_grupo_va_en_singular():
-    assert pasos_del_trabajo(_trabajo(sin_grupo=1, grupos=[_grupo()])).frase == "Falta 1 pieza sin grupo"
+def test_una_sola_pieza_sin_chapa_va_en_singular():
+    assert pasos_del_trabajo(_trabajo(sin_grupo=1, grupos=[_grupo()])).frase == "1 pieza no tiene chapa"
 
 
 def test_sin_anidar():
@@ -87,4 +86,4 @@ def test_un_grupo_vacio_no_cuenta():
 def test_con_todo_anidado_esta_listo_para_cortar_y_lleva_a_chapas():
     """Sin presupuesto desde A26: el recorrido termina en Chapas, con el DXF y el PDF."""
     p = pasos_del_trabajo(_trabajo(grupos=[_grupo(terminado=True, ultimo="lista")]))
-    assert p == Pasos("hecho", "hecho", "hecho", "Listo para cortar", "chapas")
+    assert p == Pasos("hecho", "hecho", "Listo para cortar", "chapas")

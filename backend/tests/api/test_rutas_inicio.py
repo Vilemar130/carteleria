@@ -69,7 +69,7 @@ def test_la_tarjeta_de_un_trabajo_anidado_esta_lista_para_cortar(cliente, tmp_pa
 
     tarjeta = cliente.get("/tarjetas").json()[0]
 
-    assert tarjeta["pasos"] == {"piezas": "hecho", "grupos": "hecho", "anidado": "hecho"}
+    assert tarjeta["pasos"] == {"piezas": "hecho", "anidado": "hecho"}
     assert (tarjeta["frase"], tarjeta["destino"]) == ("Listo para cortar", "chapas")
     assert tarjeta["chapas"] == ["1 chapa · Chapa"]
     assert "presupuesto" not in tarjeta
