@@ -4,7 +4,11 @@ import {
   asignarFormatoAGrupo,
   asignarPiezaAGrupo,
   crearGrupo,
+  elegirChapa,
+  juntarGrupo,
   listarGrupos,
+  quitarGrupo,
+  sumarSinChapa,
   type ParametrosCorteOverride,
 } from "../api/piezasYgrupos";
 
@@ -56,4 +60,32 @@ export function useActualizarParametrosGrupo(trabajoId: number) {
       actualizarParametrosGrupo(grupoId, parametros),
     onSuccess: () => refrescar(queryClient, trabajoId, "grupos"),
   });
+}
+
+/** Lo que arma o desarma grupos mueve piezas: cambian las dos listas (A31). */
+function useArmarGrupos<T>(trabajoId: number, pedir: (datos: T) => Promise<unknown>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: pedir,
+    onSuccess: () =>
+      Promise.all([refrescar(queryClient, trabajoId, "grupos"), refrescar(queryClient, trabajoId, "piezas")]),
+  });
+}
+
+export function useElegirChapa(trabajoId: number) {
+  return useArmarGrupos(trabajoId, ({ formatoId, piezaIds }: { formatoId: number; piezaIds?: number[] }) =>
+    elegirChapa(trabajoId, formatoId, piezaIds),
+  );
+}
+
+export function useSumarSinChapa(trabajoId: number) {
+  return useArmarGrupos(trabajoId, sumarSinChapa);
+}
+
+export function useJuntar(trabajoId: number) {
+  return useArmarGrupos(trabajoId, juntarGrupo);
+}
+
+export function useQuitarGrupo(trabajoId: number) {
+  return useArmarGrupos(trabajoId, quitarGrupo);
 }
