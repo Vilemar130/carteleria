@@ -232,8 +232,8 @@ footer.pie { color: var(--apoyo); font-size: 13px; text-align: center; padding: 
   <div class="flujo">
     <div class="f hecho"><b>1</b>Subir el dibujo (DXF)</div><span class="fl">›</span>
     <div class="f hecho"><b>2</b>Ver cómo lo leyó y corregir</div><span class="fl">›</span>
-    <div class="f hecho"><b>3</b>Grupos: elegir la chapa</div><span class="fl">›</span>
-    <div class="f hecho"><b>4</b>Anidado: acomodar en la chapa</div><span class="fl">›</span>
+    <div class="f hecho"><b>3</b>Anidado: elegir la chapa</div><span class="fl">›</span>
+    <div class="f hecho"><b>4</b>Acomodar en la chapa</div><span class="fl">›</span>
     <div class="f hecho"><b>5</b>Chapas: revisar y mover piezas</div><span class="fl">›</span>
     <div class="f hecho"><b>6</b>DXF y PDF para el taller</div>
   </div>
@@ -286,7 +286,7 @@ footer.pie { color: var(--apoyo); font-size: 13px; text-align: center; padding: 
     <tr><td><span class="etq">Trabajos</span></td><td>Todos los trabajos, con un buscador. El «⋯» de una tarjeta borra el trabajo (pide confirmación).</td></tr>
     <tr><td><span class="etq">Materiales</span></td><td>Los materiales, las medidas de chapa, los precios y los retazos, alimentados por la planilla de la empresa.</td></tr>
   </table></div>
-  <p>Dentro de un trabajo, a la izquierda están las <b>cuatro etapas</b>, en el orden en que se usan: <span class="etq">Piezas</span> · <span class="etq">Grupos</span> · <span class="etq">Anidado</span> · <span class="etq">Chapas</span>. Cuando todo está anidado, la tarjeta del trabajo dice <b>«Listo para cortar»</b> y te lleva a Chapas.</p>
+  <p>Dentro de un trabajo, a la izquierda están las <b>tres etapas</b>, en el orden en que se usan: <span class="etq">Piezas</span> · <span class="etq">Anidado</span> · <span class="etq">Chapas</span>. Cuando todo está anidado, la tarjeta del trabajo dice <b>«Listo para cortar»</b> y te lleva a Chapas.</p>
 </section>
 
 <section id="dibujo">
@@ -342,27 +342,28 @@ footer.pie { color: var(--apoyo); font-size: 13px; text-align: center; padding: 
   <h4>Descartar y restaurar</h4>
   <p>Cada pieza tiene <span class="etq">Descartar</span> (no se corta) y <span class="etq">Restaurar</span>. Las descartadas quedan plegadas debajo de la tabla.</p>
   <h4>Seccionar: cuando una pieza no entra en la chapa</h4>
-  <p>Si una pieza es más grande que la chapa, aparece un aviso («No entra en la chapa de su grupo» o «No entra en ninguna chapa») y el botón <span class="etq">Seccionar</span>. Abre un panel que <b>propone cómo partirla en tramos</b> que sí entran, y calcula cuánta soldadura llevará. Se puede ajustar el ángulo del corte o arrastrar la grilla, y después <span class="etq">Aplicar</span>. La pieza original queda descartada y los tramos pasan a ser piezas (con <span class="etq">Deshacer</span> y <span class="etq">Volver a seccionar</span> a mano).</p>
+  <p>Si una pieza es más grande que la chapa, aparece un aviso («No entra en su chapa» o «No entra en ninguna chapa») y el botón <span class="etq">Seccionar</span>. Abre un panel que <b>propone cómo partirla en tramos</b> que sí entran, y calcula cuánta soldadura llevará. Se puede ajustar el ángulo del corte o arrastrar la grilla, y después <span class="etq">Aplicar</span>. La pieza original queda descartada y los tramos pasan a ser piezas (con <span class="etq">Deshacer</span> y <span class="etq">Volver a seccionar</span> a mano).</p>
 
-  <h3 id="t-grupos">5.3 Grupos: qué chapa usa cada pieza</h3>
-  <p>Un <b>grupo</b> reúne las piezas que se cortan de la misma chapa (por ejemplo «Chapa negra» y «Acrílico»).</p>
+  <h3 id="t-chapa">5.3 Elegir la chapa</h3>
+  <p>Se elige en <span class="etq">Anidado</span>. La primera vez dice «Elegí la chapa para las N piezas»: filtrá por familia o buscá, tildá <b>la que vas a usar</b> y tocá <span class="btn">Usar esta chapa</span>. También aparecen los retazos guardados, y podés sumar uno de medida libre. Para cambiarla después, <span class="etq">Cambiar chapa</span>.</p>
+  <h4>Cuando parte va en otro material</h4>
   <ol class="pasos">
-    <li>Tocá <span class="etq">Nuevo grupo</span> y ponele nombre.</li>
-    <li>Tildá <span class="etq">Seleccionar todas</span> (o solo algunas), elegí el grupo en <span class="etq">Mover a grupo…</span> y tocá <span class="etq">Mover</span>.</li>
-    <li>En el grupo, tocá <span class="etq">Elegir chapa</span> (o <span class="etq">Cambiar chapa</span> si ya tiene una). Aparece la lista de chapas del catálogo: filtrá por familia o buscá, y tildá <b>la que vas a usar</b>. También aparecen los retazos guardados, y podés sumar uno de medida libre.</li>
-    <li>Tocá <span class="btn">Usar esta chapa</span>. El grupo muestra su chapa por nombre, por ejemplo «Chapa: MDF 5 mm · 1830 × 2600 mm».</li>
+    <li>Abajo de Anidado, tocá <span class="etq">Separar piezas</span>.</li>
+    <li>Tildá las que van aparte (con shift-click, un rango). El diseño al costado muestra cuál es cada una.</li>
+    <li>Elegí su chapa y tocá <span class="btn">Separar en esta chapa</span>. Aparece un segundo recuadro, que se anida por separado.</li>
   </ol>
+  <p><span class="etq">Volver a juntar</span> devuelve esas piezas a la primera chapa y borra el recuadro, con sus anidados. Si aparece «N piezas no tienen chapa» (por ejemplo, al volver a cargar el dibujo), el botón <span class="etq">Sumarlas a…</span> las agrega.</p>
 
   <h3 id="t-anidado">5.4 Anidado: acomodar las piezas</h3>
-  <p>El sistema reparte las piezas del grupo sobre la chapa elegida, aprovechando los huecos de las piezas grandes para meter las chicas y girándolas para que sobre lo menos posible.</p>
+  <p>El sistema reparte las piezas sobre la chapa elegida, aprovechando los huecos de las piezas grandes para meter las chicas y girándolas para que sobre lo menos posible.</p>
   <ol class="pasos">
-    <li>Elegí el grupo y tocá <span class="btn">Anidar</span>. Aparece una <b>barra de avance</b> y un botón <span class="etq">Cancelar</span>. Podés seguir usando el sistema mientras tanto, y se pueden hacer varios anidados a la vez.</li>
+    <li>Tocá <span class="btn">Anidar</span> (si hay dos materiales, en cada recuadro). Aparece una <b>barra de avance</b> y un botón <span class="etq">Cancelar</span>. Podés seguir usando el sistema mientras tanto, y se pueden hacer varios anidados a la vez.</li>
     <li>Cuando termina, el anidado queda en <b>lista</b> en la tabla de abajo, con la cantidad de chapas (<i>Planchas</i>) y el porcentaje de aprovechamiento (<i>Aprov.</i>). Tocá <span class="etq">Ver anidado</span> para verlo.</li>
     <li>Si querés cambiar algo, ajustá las opciones (más abajo) o el <b>kerf</b>, el <b>margen</b>, la <b>separación</b> y la rotación, y tocá <span class="etq">Aplicar y recalcular</span> (los cambios de kerf, margen y separación) o volvé a tocar <span class="btn">Anidar</span> (las opciones avanzadas). Se crea un anidado nuevo y el anterior queda en la tabla, con <span class="etq">Borrar</span> si ya no lo querés.</li>
     <li>Cuando estés conforme, <span class="etq">Marcar definitiva</span>. Ese es el anidado que va a Chapas, al DXF y al PDF. Si no marcás ninguno, va el más reciente.</li>
   </ol>
   <h4>Opciones avanzadas</h4>
-  <p>Arriba del grupo hay un recuadro con tres ajustes. Vienen listos para usar; tocalos solo si el resultado no te convence.</p>
+  <p>En cada recuadro hay una parte con tres ajustes. Vienen listos para usar; tocalos solo si el resultado no te convence.</p>
   <div class="tabla"><table>
     <tr><th>Opción</th><th>Qué hace</th></tr>
     <tr><td><b>Aprovechar huecos</b></td><td>Mete las piezas chicas en los agujeros de las grandes (por ejemplo, dentro de una letra «O») antes de acomodar el resto.</td></tr>
@@ -404,7 +405,7 @@ footer.pie { color: var(--apoyo); font-size: 13px; text-align: center; padding: 
   </table></div>
 
   <div class="aviso peligro"><b class="t">Si cambiás la chapa después de anidar</b>
-    <p>Si a un grupo ya anidado le cambiás la chapa, el anidado viejo <b>deja de valer</b>: la tarjeta del Inicio dice «Falta volver a anidar», Chapas avisa que «la chapa de este grupo cambió después de este anidado» y el PDF lo marca en rojo. Volvé a anidar el grupo.</p>
+    <p>Si a algo ya anidado le cambiás la chapa, el anidado viejo <b>deja de valer</b>: la tarjeta del Inicio dice «Falta volver a anidar», Chapas avisa que «la chapa de este grupo cambió después de este anidado» y el PDF lo marca en rojo. Volvé a anidar.</p>
   </div>
 </section>
 
@@ -420,7 +421,7 @@ footer.pie { color: var(--apoyo); font-size: 13px; text-align: center; padding: 
   <p>Cada material muestra sus medidas, sus precios y los <b>retazos</b> guardados.</p>
 
   <h3 id="t-a-mano">Cargar un material o una chapa a mano</h3>
-  <p>Si trabajan con una chapa que no está en la planilla, la pueden cargar ustedes, sin planilla. Después aparece en <span class="etq">Elegir chapa</span> de Grupos, como cualquier otra.</p>
+  <p>Si trabajan con una chapa que no está en la planilla, la pueden cargar ustedes, sin planilla. Después aparece en la lista de chapas de <span class="etq">Anidado</span>, como cualquier otra.</p>
   <ol class="pasos">
     <li>En <span class="etq">Materiales</span>, tocá <span class="etq">+ Nuevo material</span>.</li>
     <li>Escribí el <b>nombre</b> (por ejemplo «Acero corten»), el <b>espesor</b> si tiene, y el <b>ancho y el alto</b> de la chapa, en milímetros.</li>
@@ -458,8 +459,8 @@ footer.pie { color: var(--apoyo); font-size: 13px; text-align: center; padding: 
     <tr><td>La referencia dice un tamaño absurdo</td><td>La escala está mal. Corregila (1 para milímetros, 10 para centímetros, 1000 para metros) antes de cargar.</td></tr>
     <tr><td>«Se ignoraron N entidades…»</td><td>El dibujo trae texto, imágenes o rellenos que no se cortan. Si el texto tenía que cortarse, convertilo a curvas en Corel y exportá de nuevo.</td></tr>
     <tr><td>«N contornos no se pudieron cerrar»</td><td>Hay figuras con huecos en los empalmes. Cerralas en Corel y volvé a exportar.</td></tr>
-    <tr><td>«No entra en la chapa…» en una pieza, o «Estas piezas no entran en la chapa…» al anidar</td><td>La pieza es más grande que la chapa del grupo. Usá <span class="etq">Seccionar</span> en Piezas o elegí una chapa más grande en Grupos.</td></tr>
-    <tr><td>«Falta volver a anidar» en la tarjeta</td><td>Cambiaste la chapa de un grupo después de anidar. Volvé a anidar ese grupo.</td></tr>
+    <tr><td>«No entra en la chapa…» en una pieza, o «Estas piezas no entran en la chapa…» al anidar</td><td>La pieza es más grande que su chapa. Usá <span class="etq">Seccionar</span> en Piezas o elegí una chapa más grande en Anidado.</td></tr>
+    <tr><td>«Falta volver a anidar» en la tarjeta</td><td>Cambiaste la chapa o las piezas después de anidar. Volvé a anidar.</td></tr>
     <tr><td>«El material no tiene parámetros de corte configurados»</td><td>A ese material todavía no le cargaron el kerf, el margen y la separación, y sin eso no se puede anidar. Se cargan en <b>Materiales</b>, en «Corte» del material (ver la <a href="#materiales">sección 6</a>), o elegí otra chapa.</td></tr>
   </table></div>
   <div class="aviso tip"><b class="t">Qué nos sirve que anotes</b>
@@ -475,7 +476,7 @@ footer.pie { color: var(--apoyo); font-size: 13px; text-align: center; padding: 
     <tr><td><b>Anidado (nesting)</b></td><td>Acomodar las piezas dentro de la chapa para desperdiciar lo menos posible.</td></tr>
     <tr><td><b>DXF</b></td><td>El tipo de archivo de dibujo que sale de CorelDRAW y que el sistema lee.</td></tr>
     <tr><td><b>Pieza</b></td><td>Cada forma cerrada del dibujo que hay que cortar.</td></tr>
-    <tr><td><b>Grupo (de corte)</b></td><td>Las piezas de un trabajo que se cortan del mismo material.</td></tr>
+    <tr><td><b>Grupo (de corte)</b></td><td>Las piezas de un trabajo que van a la misma chapa. Lo arma el sistema solo; en Anidado es cada recuadro.</td></tr>
     <tr><td><b>Chapa (plancha)</b></td><td>La hoja de material de la que se cortan las piezas.</td></tr>
     <tr><td><b>Retazo</b></td><td>El sobrante de una chapa, guardado para usarlo después.</td></tr>
     <tr><td><b>Seccionar</b></td><td>Partir una pieza que no entra entera en una chapa, en tramos que sí entran (después se sueldan).</td></tr>
