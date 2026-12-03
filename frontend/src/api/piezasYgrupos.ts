@@ -165,16 +165,25 @@ export interface PiezaASeccionar {
   alto_mm: string;
 }
 
-export function crearGrupo(trabajoId: number, nombre: string): Promise<GrupoDeCorte> {
-  return apiPost<GrupoDeCorte>(`/trabajos/${trabajoId}/grupos`, { nombre });
-}
-
-export function asignarPiezaAGrupo(piezaId: number, grupoId: number | null): Promise<Pieza> {
-  return apiPatch<Pieza>(`/piezas/${piezaId}`, { grupo_id: grupoId });
-}
-
 export function asignarFormatoAGrupo(grupoId: number, formatoId: number): Promise<GrupoDeCorte> {
   return apiPatch<GrupoDeCorte>(`/grupos/${grupoId}`, { formato_id: formatoId });
+}
+
+/** Arma el grupo solo (A31). Sin `piezaIds`, van todas las que no tienen chapa. */
+export function elegirChapa(trabajoId: number, formatoId: number, piezaIds?: number[]): Promise<GrupoDeCorte> {
+  return apiPost<GrupoDeCorte>(`/trabajos/${trabajoId}/chapa`, { formato_id: formatoId, pieza_ids: piezaIds });
+}
+
+export function sumarSinChapa(grupoId: number): Promise<GrupoDeCorte> {
+  return apiPost<GrupoDeCorte>(`/grupos/${grupoId}/sumar-sin-chapa`);
+}
+
+export function juntarGrupo(grupoId: number): Promise<GrupoDeCorte> {
+  return apiPost<GrupoDeCorte>(`/grupos/${grupoId}/juntar`);
+}
+
+export function quitarGrupo(grupoId: number): Promise<void> {
+  return apiDelete(`/grupos/${grupoId}`);
 }
 
 export interface ParametrosCorteOverride {

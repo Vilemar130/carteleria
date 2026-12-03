@@ -53,6 +53,6 @@ export function coincideConLaBusqueda(nombre: string, busqueda: string): boolean
 export function textoDeBorrado(tarjeta: Tarjeta): string[] {
   // Sin presupuesto desde A26: ya no avisa que el suyo queda sin trabajo.
   return [
-    `¿Borrar «${tarjeta.nombre}»? Se borran sus piezas, sus grupos, sus anidados y el dibujo guardado. No se puede deshacer.`,
+    `¿Borrar «${tarjeta.nombre}»? Se borran sus piezas, sus anidados y el dibujo guardado. No se puede deshacer.`,
   ];
 }

@@ -61,7 +61,7 @@ AVISO_DE_NO_COBRAR: dict[Motivo, str] = {
     Motivo.PIEZAS_CAMBIARON: _AVISO_DE_PIEZAS,
     Motivo.SIN_PIEZAS: _AVISO_DE_PIEZAS,
     Motivo.CHAPA_CAMBIO: "La chapa de este grupo cambió después de este anidado: anidá de nuevo antes de cortar.",
-    Motivo.SIN_MATERIAL: "Este grupo no tiene chapa: elegila en la pestaña Grupos.",
+    Motivo.SIN_MATERIAL: "Este grupo no tiene chapa: elegila en la pestaña Anidado.",
 }
 
 

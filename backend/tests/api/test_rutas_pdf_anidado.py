@@ -83,7 +83,7 @@ def test_el_anidado_vencido_lo_avisa_en_la_hoja_del_disenio(cliente, tmp_path):
 
 
 _CHAPA_CAMBIO = "La chapa de este grupo cambió después de este anidado: anidá de nuevo antes de cortar."
-_SIN_MATERIAL = "Este grupo no tiene chapa: elegila en la pestaña Grupos."
+_SIN_MATERIAL = "Este grupo no tiene chapa: elegila en la pestaña Anidado."
 
 
 def test_con_la_chapa_cambiada_el_pdf_lo_avisa_con_su_motivo(cliente, tmp_path):

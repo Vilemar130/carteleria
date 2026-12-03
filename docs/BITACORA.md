@@ -58,6 +58,24 @@ Qué queda abierto y cuál es el próximo paso.
 
 ---
 
+## 2026-12-03 — A31: sale la pestaña Grupos
+
+**Quién:** Enzo · **Carril:** A · **Sprint:** —
+
+### Qué se hizo
+El cliente pidió sacar el paso de Grupos. La chapa se elige en Anidado; si parte va en otro material, «Separar piezas» arma un segundo recuadro y «Volver a juntar» lo deshace. La tarjeta del inicio pasó a dos pasos. Recorrido en el navegador sobre una copia de la base. En la rama `feat/sin-pestana-de-grupos`.
+
+### Qué se decidió
+El grupo de corte sigue en la base y lo arma el servidor: sin migración. Se fue el «Deshacer» de Grupos.
+
+### Cambios en el registro
+Sin cambios.
+
+### Pendiente
+Fusionar a `main` y rearmar el instalador para las 4 computadoras.
+
+---
+
 ## 2026-11-26 — Producto entregado e instalado en 4 computadoras
 
 **Quién:** Enzo · **Carril:** A · **Sprint:** —

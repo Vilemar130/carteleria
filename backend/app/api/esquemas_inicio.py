@@ -31,7 +31,6 @@ class PresupuestoResumidoLeer(BaseModel):
 
 class PasosLeer(BaseModel):
     piezas: EstadoPaso
-    grupos: EstadoPaso
     anidado: EstadoPaso
 
 

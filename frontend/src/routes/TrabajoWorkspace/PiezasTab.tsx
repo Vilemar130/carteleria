@@ -299,7 +299,7 @@ function PiezasDelTrabajo() {
           : (motivoDelServidor.get(pieza.id) ?? null);
     const aviso = {
       ninguna: "No entra en ninguna chapa",
-      grupo: `No entra en la chapa de su grupo${chapaDelGrupo ? ` (${medidas(chapaDelGrupo)})` : ""}`,
+      grupo: `No entra en su chapa${chapaDelGrupo ? ` (${medidas(chapaDelGrupo)})` : ""}`,
       pedida: `No entra en la chapa ${chapaPedida ? `de ${medidas(chapaPedida)}` : "elegida"}`,
     };
     return (
@@ -333,7 +333,7 @@ function PiezasDelTrabajo() {
             : aSeccionar.size === 1
               ? `Esta pieza no entra en la chapa ${chapaPedida ? `de ${medidas(chapaPedida)}` : "elegida"} ni rotándola. Tocá «Seccionar» para partirla en tramos`
               : `Estas ${aSeccionar.size} piezas no entran en la chapa ${chapaPedida ? `de ${medidas(chapaPedida)}` : "elegida"} ni rotándolas. Tocá «Seccionar» en cada una para partirla en tramos${yaSeccionadas > 0 ? " («Volver a seccionar» en las que ya están seccionadas para otra chapa)" : ""}`}
-          , o volvé a Grupos y elegí una chapa más grande.
+          , o elegí una chapa más grande en Anidado.
         </Banner>
         <Link className="underline text-sm" to={`/trabajos/${id}/piezas`}>Mostrar todas las piezas</Link>
       </div>}

@@ -1,7 +1,16 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { useActualizarParametrosGrupo, useGrupos } from "../../hooks/useGrupos";
+import {
+  useActualizarParametrosGrupo,
+  useAsignarFormatoAGrupo,
+  useElegirChapa,
+  useGrupos,
+  useJuntar,
+  useQuitarGrupo,
+  useSumarSinChapa,
+} from "../../hooks/useGrupos";
+import { usePiezas } from "../../hooks/usePiezas";
 import {
   useAnidar,
   useBorrarEjecucion,
@@ -10,7 +19,7 @@ import {
   useEjecucionesDeGrupo,
   useMarcarDefinitiva,
 } from "../../hooks/useNesting";
-import { useFormato, useParametrosCorteMaterial } from "../../hooks/useCatalogo";
+import { useFormato, useParametrosCorteMaterial, useTodosLosFormatos } from "../../hooks/useCatalogo";
 import EstadoBadge from "../../components/EstadoBadge";
 import { cancelarEjecucion, type Ejecucion } from "../../api/nesting";
 import type { GrupoDeCorte, ParametrosCorteOverride } from "../../api/piezasYgrupos";
@@ -21,6 +30,9 @@ import { giroLibreSeAplica } from "./giroLibre";
 import { AJUSTES_POR_DEFECTO, armarOpciones, cambiadas, type Ajustes } from "./opcionesAvanzadas";
 import Mensaje from "../../components/Mensaje/Mensaje";
 import { falla, type QueMostrar } from "../../components/Mensaje/contenido";
+import { chapaDelGrupo } from "./chapaDelGrupo";
+import ElegirChapa from "./ElegirChapa";
+import SepararPiezas from "./SepararPiezas";
 
 const ESTADOS_TERMINALES = new Set(["lista", "error", "cancelada"]);
 
@@ -165,7 +177,108 @@ function ChapaConSobrante({ arriba }: { arriba: boolean }) {
   );
 }
 
-function PanelDeGrupo({ grupo, trabajoId }: { grupo: GrupoDeCorte; trabajoId: number }) {
+/** Con qué chapa se corta el grupo, y lo que se puede hacer con él (A31). */
+function ChapaDelPanel({
+  grupo,
+  trabajoId,
+  esPrimero,
+  cuantasPiezas,
+}: {
+  grupo: GrupoDeCorte;
+  trabajoId: number;
+  esPrimero: boolean;
+  cuantasPiezas: number;
+}) {
+  const { formatos, materiales } = useTodosLosFormatos();
+  const cambiarChapa = useAsignarFormatoAGrupo(trabajoId);
+  const juntar = useJuntar(trabajoId);
+  const quitar = useQuitarGrupo(trabajoId);
+  const [eligiendo, setEligiendo] = useState(false);
+  const [error, setError] = useState<QueMostrar | null>(null);
+
+  async function intentar(accion: () => Promise<unknown>, siFalla: string) {
+    setError(null);
+    try {
+      await accion();
+      setEligiendo(false);
+    } catch (e) {
+      setError(falla(e, siFalla));
+    }
+  }
+
+  return (
+    <div className="text-sm mb-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className={grupo.formato_id === null ? "text-conflict" : ""}>
+          Chapa: <strong>{chapaDelGrupo(grupo.formato_id, formatos, materiales)}</strong>
+        </span>
+        <span className="text-ink/60">
+          {cuantasPiezas} {cuantasPiezas === 1 ? "pieza" : "piezas"}
+        </span>
+        {!eligiendo && (
+          <button type="button" className="underline" onClick={() => setEligiendo(true)}>
+            {grupo.formato_id === null ? "Elegir chapa" : "Cambiar chapa"}
+          </button>
+        )}
+        {!esPrimero && cuantasPiezas > 0 && (
+          <button
+            type="button"
+            className="underline disabled:opacity-50"
+            disabled={juntar.isPending}
+            onClick={() => {
+              if (!window.confirm("Las piezas vuelven a la primera chapa y este panel se borra, con sus anidados. ¿Volver a juntar?")) return;
+              void intentar(() => juntar.mutateAsync(grupo.id), "No se pudieron volver a juntar las piezas.");
+            }}
+          >
+            Volver a juntar
+          </button>
+        )}
+        {cuantasPiezas === 0 && (
+          <button
+            type="button"
+            className="underline disabled:opacity-50"
+            disabled={quitar.isPending}
+            onClick={() => {
+              if (!window.confirm("No tiene piezas. Se borra, con sus anidados. ¿Quitarlo?")) return;
+              void intentar(() => quitar.mutateAsync(grupo.id), "No se pudo quitar.");
+            }}
+          >
+            Quitar
+          </button>
+        )}
+      </div>
+      {error && <Mensaje variante="error" que={error} trabajoId={trabajoId} />}
+      {eligiendo && (
+        <div className="mt-3 border-t border-line pt-3">
+          <ElegirChapa
+            actual={grupo.formato_id}
+            textoBoton="Usar esta chapa"
+            guardando={cambiarChapa.isPending}
+            alElegir={(formatoId) =>
+              void intentar(
+                () => cambiarChapa.mutateAsync({ grupoId: grupo.id, formatoId }),
+                "No se pudo cambiar la chapa.",
+              )
+            }
+            alCancelar={() => setEligiendo(false)}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PanelDeGrupo({
+  grupo,
+  trabajoId,
+  esPrimero,
+  cuantasPiezas,
+}: {
+  grupo: GrupoDeCorte;
+  trabajoId: number;
+  esPrimero: boolean;
+  cuantasPiezas: number;
+}) {
   const queryClient = useQueryClient();
   const anidar = useAnidar(grupo.id);
   const actualizarParametros = useActualizarParametrosGrupo(trabajoId);
@@ -273,6 +386,8 @@ function PanelDeGrupo({ grupo, trabajoId }: { grupo: GrupoDeCorte; trabajoId: nu
           </button>
         </div>
       </div>
+
+      <ChapaDelPanel grupo={grupo} trabajoId={trabajoId} esPrimero={esPrimero} cuantasPiezas={cuantasPiezas} />
 
       {/* Los tres ajustes de corte. Abierto: son lo que más se usa (A29). */}
       <details open className="text-xs mb-3 rounded border border-line/70 px-3 py-2">
@@ -413,13 +528,86 @@ export default function AnidadoTab() {
   const { trabajoId } = useParams();
   const id = Number(trabajoId);
   const { data: grupos } = useGrupos(id);
+  const { data: piezas } = usePiezas(id);
+  const elegir = useElegirChapa(id);
+  const sumar = useSumarSinChapa(id);
+  const [separando, setSeparando] = useState(false);
+  const [error, setError] = useState<QueMostrar | null>(null);
+
+  const aCortar = piezas?.filter((p) => !p.descartada) ?? [];
+  const sinChapa = aCortar.filter((p) => p.grupo_id === null).length;
+  const primero = grupos?.[0];
+
+  async function intentar(accion: () => Promise<unknown>, siFalla: string) {
+    setError(null);
+    try {
+      await accion();
+    } catch (e) {
+      setError(falla(e, siFalla));
+    }
+  }
 
   return (
     <div>
       <h1 className="text-2xl font-semibold mb-4">Anidado</h1>
+      {error && <Mensaje variante="error" que={error} trabajoId={id} />}
+
+      {grupos && piezas && aCortar.length === 0 && (
+        <p className="text-sm mb-4">Primero cargá el dibujo en Piezas.</p>
+      )}
+
+      {/* Lo normal: todo en una sola chapa (A31). */}
+      {grupos && grupos.length === 0 && aCortar.length > 0 && (
+        <div className="border border-line rounded p-4 mb-4">
+          <h2 className="font-medium mb-3">
+            Elegí la chapa para {aCortar.length === 1 ? "la pieza" : `las ${aCortar.length} piezas`}
+          </h2>
+          <ElegirChapa
+            actual={null}
+            textoBoton="Usar esta chapa"
+            guardando={elegir.isPending}
+            alElegir={(formatoId) =>
+              void intentar(() => elegir.mutateAsync({ formatoId }), "No se pudo elegir la chapa.")
+            }
+          />
+        </div>
+      )}
+
+      {primero && sinChapa > 0 && (
+        <div className="border border-conflict rounded p-3 mb-4 text-sm flex flex-wrap items-center gap-3">
+          <span>{sinChapa === 1 ? "1 pieza no tiene chapa." : `${sinChapa} piezas no tienen chapa.`}</span>
+          <button
+            type="button"
+            className="bg-cut text-negro rounded px-3 py-1 disabled:opacity-50"
+            disabled={sumar.isPending}
+            onClick={() => void intentar(() => sumar.mutateAsync(primero.id), "No se pudieron sumar las piezas.")}
+          >
+            Sumarlas a «{primero.nombre}»
+          </button>
+        </div>
+      )}
+
       {grupos?.map((grupo) => (
-        <PanelDeGrupo key={grupo.id} grupo={grupo} trabajoId={id} />
+        <PanelDeGrupo
+          key={grupo.id}
+          grupo={grupo}
+          trabajoId={id}
+          esPrimero={grupo.id === primero?.id}
+          cuantasPiezas={aCortar.filter((p) => p.grupo_id === grupo.id).length}
+        />
       ))}
+
+      {primero && aCortar.length > 1 &&
+        (separando ? (
+          <SepararPiezas trabajoId={id} piezas={aCortar} alTerminar={() => setSeparando(false)} />
+        ) : (
+          <p className="text-sm">
+            ¿Parte va en otro material?{" "}
+            <button type="button" className="underline" onClick={() => setSeparando(true)}>
+              Separar piezas
+            </button>
+          </p>
+        ))}
     </div>
   );
 }

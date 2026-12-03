@@ -51,7 +51,7 @@ it("cuenta en singular y en plural", () => {
 function tarjeta(nombre: string): Tarjeta {
   return {
     id: 4, nombre, tocado_en: "2026-10-24T19:14:00Z", frase: "Listo para cortar", destino: "chapas", chapas: [],
-    pasos: { piezas: "hecho", grupos: "hecho", anidado: "hecho" },
+    pasos: { piezas: "hecho", anidado: "hecho" },
   };
 }
 
@@ -71,7 +71,7 @@ describe("coincideConLaBusqueda", () => {
 describe("textoDeBorrado", () => {
   it("nombra el trabajo y lo que se borra", () => {
     expect(textoDeBorrado(tarjeta("parador"))).toEqual([
-      "¿Borrar «parador»? Se borran sus piezas, sus grupos, sus anidados y el dibujo guardado. No se puede deshacer.",
+      "¿Borrar «parador»? Se borran sus piezas, sus anidados y el dibujo guardado. No se puede deshacer.",
     ]);
   });
 });

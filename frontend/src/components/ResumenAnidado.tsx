@@ -44,9 +44,8 @@ export default function ResumenAnidado({ grupo, ejecucionId }: { grupo: GrupoDeC
     <div className="flex flex-wrap justify-between gap-3 mb-4">
       <div><p className="text-xs uppercase text-ink/60">{grupo.nombre} · material elegido</p>
         <h2 className="text-xl font-semibold">{snapshot?.material_nombre ?? material?.nombre ?? "Sin material asignado"} {snapshot?.espesor ?? material?.espesor ?? ""}</h2>
-        <p className="text-sm text-ink/70">{ancho > 0 ? `${ancho} × ${alto} mm por plancha` : "Elegí el material en Grupos"}{formato?.precio_simulado ? " · catálogo de prueba" : ""}</p>
+        <p className="text-sm text-ink/70">{ancho > 0 ? `${ancho} × ${alto} mm por plancha` : "Elegí la chapa arriba"}{formato?.precio_simulado ? " · catálogo de prueba" : ""}</p>
       </div>
-      <Link className="text-sm underline self-center" to={`/trabajos/${grupo.trabajo_id}/grupos`}>Cambiar la chapa</Link>
     </div>
     {formatoCambio && <p role="alert" className="text-conflict mb-3">La chapa del grupo cambió. Este plano es de la chapa anterior: volvé a anidar antes de cortar.</p>}
     {ejecucion ? <>

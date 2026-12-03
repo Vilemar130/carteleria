@@ -40,7 +40,7 @@ El recorrido de un cartel, desde el dibujo hasta el corte. Todo funciona.
 flowchart LR
     A["1. Subir el dibujo<br/>(DXF de CorelDRAW)"] --> B["2. Ver cómo lo leyó<br/>y corregir con clics"]
     B --> C["3. Piezas"]
-    C --> D["4. Grupos:<br/>elegir la chapa<br/>de cada grupo"]
+    C --> D["4. Elegir la chapa<br/>(separar piezas si hay<br/>otro material)"]
     D --> E["5. Anidado:<br/>acomodar las piezas<br/>en la chapa"]
     E --> F["6. Chapas:<br/>revisar y mover piezas"]
     F --> K["Para el taller:<br/>PDF del diseño anidado<br/>y un DXF por chapa"]
@@ -104,7 +104,7 @@ Si vuelve a hacer falta, el código está en el historial de git y el diseño en
 | Área | Qué funciona |
 |---|---|
 | **Leer el dibujo** | Se ve una imagen de cómo se leyó el DXF antes de cargarlo, se corrige con clics, y las piezas que no entran en una chapa se seccionan. Las correcciones se recuerdan por el contenido del archivo. |
-| **Grupos y chapa** | Cada grupo elige **una** chapa del catálogo o un retazo, sin anidar antes (desde A26; antes había que comparar al menos dos). |
+| **Elegir la chapa** | Se elige en Anidado, **una** del catálogo o un retazo. Si parte va en otro material, se separan esas piezas; no hay pestaña de Grupos (A31, en la rama `feat/sin-pestana-de-grupos`, todavía sin fusionar ni instalar). |
 | **Anidado y chapas** | La pantalla de Anidado muestra solo parámetros de corte: kerf, margen y separación, y en «Opciones avanzadas» aprovechar huecos, girar a cualquier ángulo y dónde queda el sobrante (A29). Varios anidados a la vez, piezas chicas en los huecos de las grandes, giro libre, el material usado en ancho × alto, todas las chapas juntas con piezas movibles entre ellas. El sobrante de una chapa se guarda como **retazo**, que dice de dónde salió y si está disponible, en uso o usado. |
 | **Salida para el taller** | Un PDF del diseño anidado (la hoja del diseño completo más las chapas) y un DXF por chapa para la máquina. **Es el producto final.** |
 | **Materiales y precios** | Pantalla de Materiales alimentada por la planilla de la empresa: 44 materiales, 59 medidas y 288 artículos cargados. Un material o una chapa que no está en la planilla se carga a mano desde la misma pantalla («+ Nuevo material», «+ Medida», «+ Espesor»), con editar, quitar y borrar para lo cargado a mano (A30). |

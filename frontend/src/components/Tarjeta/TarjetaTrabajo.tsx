@@ -11,7 +11,6 @@ import { fechaDeTarjeta, renglonesDeChapas, rutaDelDestino } from "./formato";
 
 const PASOS = [
   { clave: "piezas", nombre: "Piezas" },
-  { clave: "grupos", nombre: "Grupos" },
   { clave: "anidado", nombre: "Anidado" },
 ] as const;
 
@@ -31,7 +30,7 @@ const EN_PALABRAS: Record<EstadoPaso, string> = {
 
 function BarraDePasos({ pasos }: { pasos: Tarjeta["pasos"] }) {
   return (
-    <ol className="grid grid-cols-4 gap-1 mt-3" aria-label="Pasos">
+    <ol className="grid grid-cols-2 gap-1 mt-3" aria-label="Pasos">
       {PASOS.map((paso) => (
         <li key={paso.clave}>
           <div className={`h-1.5 rounded-full ${COLOR[pasos[paso.clave]]}`} />
