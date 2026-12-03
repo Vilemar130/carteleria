@@ -22,6 +22,7 @@ Un sistema a medida para una empresa de cartelería de gran formato en chapa. Ll
 | Probarlo en mi computadora | [Probar el sistema](#probar-el-sistema-en-tu-computadora) y la [guía completa](docs/GUIA-PROBAR-EL-SISTEMA.md) |
 | Aprender a usar el sistema, paso a paso | [`GUIA-DEL-USUARIO.html`](docs/guias/GUIA-DEL-USUARIO.html) |
 | Sumarme al desarrollo (arquitectura, convenciones, recetas) | [`GUIA-DEL-DESARROLLO.html`](docs/guias/GUIA-DEL-DESARROLLO.html) |
+| Armar el instalador para Windows | [`instalador/LEER-PARA-ARMARLO.md`](instalador/LEER-PARA-ARMARLO.md) |
 | Limpiar la base de pruebas | [`MANUAL-USUARIOS.md`](docs/MANUAL-USUARIOS.md) |
 | Ver el orden de lo que se va a construir | [`PLAN-MAESTRO.md`](docs/plan/PLAN-MAESTRO.md) |
 | Saber qué pasó en los últimos días | [`BITACORA.md`](docs/BITACORA.md) |

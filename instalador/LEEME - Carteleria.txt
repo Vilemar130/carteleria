@@ -1,0 +1,174 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║                         C A R T E L E R Í A                          ║
+║                                                                      ║
+║                Del dibujo al corte, en una pantalla                  ║
+║                     Versión · noviembre de 2026                      ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+
+  ┌────────────────────────────────────────────────────────────────────┐
+  │  ABRIR                                                             │
+  │                                                                    │
+  │    En esta PC ......  acceso «Cartelería» del escritorio           │
+  │                       (o en el navegador: http://localhost:8000)   │
+  │                                                                    │
+  │    No hace falta usuario ni contraseña: se abre y se usa.          │
+  └────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────
+ 1.  QUÉ ES
+────────────────────────────────────────────────────────────────────────
+
+  Un sistema para pasar del dibujo de un cartel (el archivo DXF) a lo
+  que va a la máquina de corte: las chapas con las piezas acomodadas.
+
+  Se instala en cada computadora y funciona sin internet.
+
+
+────────────────────────────────────────────────────────────────────────
+ 2.  EL RECORRIDO DE UN CARTEL
+────────────────────────────────────────────────────────────────────────
+
+    1. Subir el dibujo (DXF) ........ se crea un trabajo y se sube el
+                                      archivo. Hay dos de ejemplo en
+                                      C:\Carteleria\ejemplos
+    2. Ver cómo lo leyó ............. el sistema pinta cada pieza; si
+                                      algo está mal leído, se corrige
+                                      a mano
+    3. Anidado: elegir la chapa ..... material y medida. Si parte va
+                                      en otro material, «Separar
+                                      piezas»
+    4. Anidado: anidar .............. el sistema acomoda las piezas en
+                                      las chapas, aprovechando lo más
+                                      posible (puede tardar unos
+                                      minutos)
+    5. Chapas ....................... revisar el resultado y mover
+                                      piezas de una chapa a otra. Si
+                                      algo no gusta, el botón
+                                      «↶ Deshacer» (o Ctrl+Z) lo vuelve
+                                      atrás, de a un paso
+
+  Del trabajo salen dos papeles para el taller:
+    · Un DXF por chapa, para la máquina.
+    · Un PDF del diseño anidado, para imprimir.
+
+  Cuando todo está anidado, la tarjeta del trabajo dice
+  «Listo para cortar».
+
+  La explicación completa, pantalla por pantalla, está en:
+      C:\Carteleria\Guia del usuario - Carteleria.html
+  (se abre con doble clic, en el navegador).
+
+
+────────────────────────────────────────────────────────────────────────
+ 3.  MATERIALES Y RETAZOS
+────────────────────────────────────────────────────────────────────────
+
+  En «Materiales» están los materiales, las medidas de chapa y los
+  precios. Arriba hay dos vistas:
+
+    · Materiales ... el detalle de cada uno.
+    · Retazos ...... todos los retazos juntos, por material y medida,
+                     para saber qué hay. El sobrante de una chapa se
+                     guarda como retazo desde el resumen del anidado.
+
+
+────────────────────────────────────────────────────────────────────────
+ 4.  DESDE OTRA COMPU O CELULAR DEL LOCAL
+────────────────────────────────────────────────────────────────────────
+
+  Conectado al mismo wifi, en el navegador:
+
+      http://<número de esta PC>:8000
+
+  El número lo muestra el instalador al terminar (algo como
+  192.168.0.15). Para verlo de nuevo: volver a correr INSTALAR.bat.
+
+  Importante: solo anda MIENTRAS ESTA PC ESTÉ PRENDIDA. Al prenderla,
+  el sistema arranca solo (no hace falta abrir nada).
+
+
+────────────────────────────────────────────────────────────────────────
+ 5.  LO QUE HAY QUE SABER
+────────────────────────────────────────────────────────────────────────
+
+  · Ya trae cargados los materiales y sus precios. Empieza sin trabajos.
+
+  · CADA INSTALACIÓN GUARDA SUS PROPIOS DATOS. Si se instala en dos
+    computadoras, lo que se carga en una (trabajos, materiales,
+    retazos) no aparece en la otra. Si quieren trabajar entre varias,
+    conviene usar una sola PC y entrar desde las otras por wifi
+    (punto 4).
+
+  · Los datos quedan en C:\Carteleria\datos.
+    No hay copias automáticas: si se rompe el disco, se pierden.
+    Para guardar una copia: con nadie trabajando en el sistema, copiar
+    la carpeta C:\Carteleria\datos entera a un pendrive.
+
+  · No hay usuarios, presupuestos ni mails: el producto es el DXF y el
+    PDF para cortar.
+
+  · Algunos materiales (ACM, PVC, Metalex, Polyfan, entre otros) todavía
+    no tienen cargados el kerf, el margen y la separación del corte. Con
+    esas chapas el anidado avisa «no tiene parámetros de corte». Se
+    cargan en Materiales, en «Corte» de cada material.
+
+  · UN MATERIAL O UNA CHAPA NUEVA se carga a mano, sin planilla:
+    Materiales → «+ Nuevo material» (nombre, espesor, ancho y alto en mm).
+    Después, en «Corte», cargarle kerf, margen y separación. Con
+    «+ Medida» y «+ Espesor» se suman otros tamaños. El costo por m² es
+    opcional, pero sin él no se pueden guardar retazos de esa chapa.
+
+
+────────────────────────────────────────────────────────────────────────
+ 6.  SI ALGO NO ANDA
+────────────────────────────────────────────────────────────────────────
+
+  No abre la pantalla
+      → Doble clic en el acceso «Cartelería» del escritorio y esperar
+        unos segundos. Si sigue sin abrir, reiniciar la PC.
+
+  Desde otra compu no entra
+      → Que esta PC esté prendida y las dos en el mismo wifi.
+      → Volver a correr INSTALAR.bat y ACEPTAR cuando Windows pida
+        permiso de administrador.
+
+  Para quien da soporte, el detalle de los errores queda en:
+      C:\Carteleria\datos\servidor.log
+      C:\Carteleria\datos\registro\
+
+
+────────────────────────────────────────────────────────────────────────
+ 7.  INSTALAR O ACTUALIZAR
+────────────────────────────────────────────────────────────────────────
+
+  1. Copiar la carpeta del instalador a la PC (o descomprimir el zip).
+  2. Doble clic en INSTALAR.bat y esperar 1 o 2 minutos.
+  3. Aceptar cuando Windows pida permiso de administrador.
+  4. Se abre el navegador con la pantalla.
+
+  No necesita internet ni instalar nada más.
+  Para actualizar a una versión nueva se hace lo mismo: el programa se
+  reemplaza y los datos cargados SE CONSERVAN. Si la versión nueva
+  trae cambios en la base, se aplican solos al abrir, y antes se guarda
+  un respaldo en C:\Carteleria\datos.
+
+
+────────────────────────────────────────────────────────────────────────
+ 8.  DÓNDE ESTÁ CADA COSA
+────────────────────────────────────────────────────────────────────────
+
+  C:\Carteleria\
+     ├─ programa\     el sistema (no tocar)
+     ├─ datos\        la base, el logo y los archivos subidos
+     ├─ ejemplos\     dos DXF para probar
+     ├─ LEEME - Carteleria.txt
+     └─ Guia del usuario - Carteleria.html
+
+  Escritorio ....... acceso «Cartelería» (abre la pantalla)
+  Inicio de Windows  «Cartelería (servidor)» (arranca al prender la PC)
+
+────────────────────────────────────────────────────────────────────────
